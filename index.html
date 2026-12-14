@@ -473,6 +473,52 @@
         pointer-events: none;
         z-index: -1; /* behind the cards, so stars never cover the text */
       }
+      /* ----- Gradients: change --c2 values to change the second colour ----- */
+      :root {
+        --accent2: #e86a92;
+        --glow: #2a1f45;
+      }
+      :root.light {
+        --accent2: #a82f62;
+        --glow: #ffe3d1;
+      }
+      :root.tint {
+        --accent2: color-mix(in srgb, var(--c2) 60%, #fff);
+        --glow: color-mix(in srgb, var(--c2) 45%, #06080d);
+      }
+      :root.tint.light {
+        --accent2: color-mix(in srgb, var(--c2) 85%, #000);
+        --glow: color-mix(in srgb, var(--c2) 22%, #fff);
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background: linear-gradient(155deg, var(--bg) 25%, var(--glow));
+      }
+      nav {
+        background: linear-gradient(90deg, var(--bg), var(--card));
+      }
+      .card {
+        background-image: linear-gradient(
+          140deg,
+          transparent 40%,
+          color-mix(in srgb, var(--accent2) 12%, transparent)
+        );
+      }
+      h1 {
+        width: fit-content;
+        max-width: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sw {
+        background: linear-gradient(135deg, var(--s), var(--s2));
+        background-origin: border-box;
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
@@ -482,6 +528,8 @@
         const c = localStorage.getItem("colour");
         if (c) {
           el.style.setProperty("--c", c);
+          // Second gradient colour for each theme colour
+          el.style.setProperty("--c2", ({ "#A8323E": "#6a2c91", "#5C81FE": "#a04ee8", "#277148": "#1b6f8f", "#646464": "#3d5175" })[c] || c);
           el.classList.add("tint");
         }
       } catch (e) {}
@@ -508,28 +556,28 @@
           <div class="row">
             <button
               class="sw"
-              style="--s: #a8323e"
+              style="--s: #a8323e; --s2: #6a2c91"
               data-c="#A8323E"
               aria-label="Colour #A8323E"
               aria-pressed="false"
             ></button
             ><button
               class="sw"
-              style="--s: #5c81fe"
+              style="--s: #5c81fe; --s2: #a04ee8"
               data-c="#5C81FE"
               aria-label="Colour #5C81FE"
               aria-pressed="false"
             ></button
             ><button
               class="sw"
-              style="--s: #277148"
+              style="--s: #277148; --s2: #1b6f8f"
               data-c="#277148"
               aria-label="Colour #277148"
               aria-pressed="false"
             ></button
             ><button
               class="sw"
-              style="--s: #646464"
+              style="--s: #646464; --s2: #3d5175"
               data-c="#646464"
               aria-label="Colour #646464"
               aria-pressed="false"
@@ -590,7 +638,7 @@
           <p>BSc in Electrical and Electronic Engineering.</p>
           <h3>BAF Shaheen College Chattogram</h3>
           <p class="when">2019 to 2021</p>
-          <p>Higher Secondary School Certificate. Group: Science </p>
+          <p>Higher Secondary School Certificate in Science. GPA 5.00 out of 5.00.</p>
         </div>
       </section>
 
@@ -842,6 +890,7 @@
           (b.onclick = (e) =>
             animate(e, () => {
               root.style.setProperty("--c", b.dataset.c);
+              root.style.setProperty("--c2", b.style.getPropertyValue("--s2"));
               root.classList.add("tint");
               save("colour", b.dataset.c);
               document
