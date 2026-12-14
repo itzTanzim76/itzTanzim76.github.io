@@ -72,6 +72,11 @@ nav{min-height:60px}
 nav #links{position:fixed;left:0;top:60px;margin:0;width:min(260px,80vw);max-height:calc(100dvh - 60px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:0 0 16px 0;transform:translateX(-105%);visibility:hidden;transition:.35s}
 nav #links.open{transform:none;visibility:visible}
 #links a{padding:10px 0}
+.org{display:flex;align-items:center;gap:14px}
+.org img{width:56px;height:56px;object-fit:contain;flex:none}
+.org .erl{background:#fff;border-radius:10px;padding:4px}
+.org .dc{border-radius:50%}
+.time h3.org::before{top:calc(50% - 6px)}
 </style>
 </head>
 <body>
@@ -109,13 +114,13 @@ nav #links.open{transform:none;visibility:visible}
 </section>
 
 <section id="experience"><h2>Experience</h2><div class="time">
-<h3>Industrial Trainee, Eastern Refinery PLC</h3>
+<h3 class="org"><img class="erl" src="erl.png" alt="">Industrial Trainee, Eastern Refinery PLC</h3>
 <p class="when">October 2026</p>
 <ul>
 <li>Two-week attachment covering crude oil processing, the Atmospheric Distillation Unit, Reforming and the Asphalt Bitumen Plant.</li>
 <li>Observed quality control and laboratory testing. Studied switchgear, instrumentation and power generation.</li>
 </ul><a class="gh" href="https://lnkd.in/p/gwnZAiZe" target="_blank" rel="noopener"><i class="in" aria-hidden="true"></i>View on LinkedIn</a>
-<h3>Field Instructor, Defense Care Chattogram</h3>
+<h3 class="org"><img class="dc" src="dc.png" alt="">Field Instructor, Defence Care Chattogram</h3>
 <p class="when">2022 to 2025</p>
 <ul>
 <li>Trained over 200 students in field activities and psychological exam preparation for ISSB selection.</li>
@@ -149,7 +154,7 @@ nav #links.open{transform:none;visibility:visible}
 <li><strong>Programming:</strong> Python, Arduino, ESP32, OpenWeather API, LLM APIs</li>
 <li><strong>Simulation:</strong> MATLAB, Proteus, Multisim, PowerWorld, LTspice, Microwind</li>
 <li><strong>Documents and design:</strong> Word, Excel, PowerPoint, Overleaf, Canva, CapCut, Premiere Pro</li>
-<li><strong>Languages:</strong> Bangla, English, Hindi (Conversational)</li>
+<li><strong>Languages:</strong> Bangla, English, Hindi, Arabic</li>
 </ul></div></section>
 </main>
 <footer><div class="wrap">Halishahar, Chattogram. Last updated December 2026.</div></footer>
