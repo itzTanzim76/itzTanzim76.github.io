@@ -36,6 +36,10 @@ h3{font-size:1.2rem;line-height:1.35;margin:0 0 6px}
 .time h3::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
 ul{padding-left:20px;margin:8px 0}
 footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var(--soft)}
+.gh{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--ink);text-decoration:none;transition:.2s}
+.gh i{width:22px;height:22px;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg) center/contain no-repeat;transition:transform .3s}
+.gh:hover,.gh:focus-visible,.gh:active{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.gh:hover i,.gh:focus-visible i,.gh:active i{transform:rotate(360deg) scale(1.15)}
 </style>
 </head>
 <body>
@@ -44,7 +48,7 @@ footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var
 <div class="avatar">TA<img src="photo.jpg" alt="Tanzim Ahmed Taukir" onerror="this.remove()"></div>
 <h1>Tanzim Ahmed Taukir</h1>
 <p>Electrical and Electronic Engineering student at International Islamic University Chittagong. I work on embedded systems, circuit design and energy research.</p>
-<a class="btn" href="#projects">See my work</a><a class="btn" href="https://linkedin.com/in/tanzimahmed10">LinkedIn</a><a class="btn" href="https://github.com/itzTanzim76">GitHub</a><a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a>
+<a class="btn" href="#projects">See my work</a><a class="btn" href="https://linkedin.com/in/tanzimahmed10">LinkedIn</a><a class="gh" style="margin:0 8px 8px 0;vertical-align:top" href="https://github.com/itzTanzim76"><i aria-hidden="true"></i>GitHub</a><a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a>
 </div></header>
 <main class="wrap">
 
@@ -64,9 +68,9 @@ footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var
 </div></section>
 
 <section id="projects"><h2>Projects</h2>
-<div class="card"><h3>Face detection</h3><p>Built with the LBPH model for a Digital Signal Processing course.</p><div class="tags"><span>Python</span><span>LBPH</span></div><p><a href="https://github.com/itzTanzim76/Python-Face-Detection-using-LBPH-model">View code</a></p></div>
+<div class="card"><h3>Face detection</h3><p>Built with the LBPH model for a Digital Signal Processing course.</p><div class="tags"><span>Python</span><span>LBPH</span></div><a class="gh" href="https://github.com/itzTanzim76/Python-Face-Detection-using-LBPH-model" target="_blank" rel="noopener"><i aria-hidden="true"></i>View on GitHub</a></div>
 <div class="card"><h3>Multi-provider LLM backend</h3><p>Built with Odysseus using several language models.</p><div class="tags"><span>Llama</span><span>Gemma</span><span>Phi-2</span></div><p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7468181683054297088/">Read the post</a></p></div>
-<div class="card"><h3>2-bit magnitude comparator</h3><p>VLSI course project covering analog and physical design.</p><div class="tags"><span>LTspice</span><span>Microwind</span><span>VLSI</span></div></div>
+<div class="card"><h3>2-bit magnitude comparator</h3><p>Team project for a VLSI course: transistor level static CMOS design, simulated in LTspice and laid out in Microwind.</p><div class="tags"><span>LTspice</span><span>Microwind</span><span>VLSI</span></div><a class="gh" href="https://github.com/itzTanzim76/Two-Bit-Comparator" target="_blank" rel="noopener"><i aria-hidden="true"></i>View on GitHub</a></div>
 <div class="card"><h3>Robo-soccer and line following robots</h3><p>Built for IIUC Techfest 2025.</p><div class="tags"><span>Robotics</span><span>Embedded</span></div></div>
 <div class="card"><h3>Chromatic Auto Sorter</h3><p>Smart conveyor belt that sorts items by colour and weight, shown at IIUC Techfest 2025.</p><div class="tags"><span>Automation</span><span>Sensors</span></div></div>
 <div class="card"><h3>Home weather monitor</h3><p>Sensor based weather system that is accessible over the internet.</p><div class="tags"><span>ESP32</span><span>OpenWeather API</span></div></div>
