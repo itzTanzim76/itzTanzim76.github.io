@@ -413,7 +413,8 @@
         top: 60px;
         margin: 0;
         width: min(260px, 80vw);
-        max-height: calc(100dvh - 60px);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
         overflow-y: auto;
         flex-direction: column;
         align-items: stretch;
@@ -421,7 +422,7 @@
         padding: 8px 20px 16px;
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 0 0 16px 0;
+        border-radius: 0 16px 16px 0;
         transform: translateX(-105%);
         visibility: hidden;
         transition: 0.35s;
@@ -456,6 +457,13 @@
       .time h3.org::before {
         top: calc(50% - 6px);
       }
+      /* ----- Resources link in the side menu ----- */
+      #links .res-link {
+        border-top: 1px solid var(--line);
+        margin-top: 8px;
+        color: var(--accent);
+        font-weight: 600;
+      }
       /* ----- Particle effect ----- */
       #fx {
         position: fixed;
@@ -466,6 +474,18 @@
         z-index: -1; /* behind the cards, so stars never cover the text */
       }
     </style>
+    <script>
+      // Use the saved theme before the page is drawn
+      try {
+        const el = document.documentElement;
+        if (localStorage.getItem("mode") === "light") el.classList.add("light");
+        const c = localStorage.getItem("colour");
+        if (c) {
+          el.style.setProperty("--c", c);
+          el.classList.add("tint");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <canvas id="fx" aria-hidden="true"></canvas>
@@ -478,7 +498,8 @@
         <a href="#education">Education</a><a href="#research">Research</a
         ><a href="#projects">Projects</a><a href="#experience">Experience</a
         ><a href="#leadership">Leadership</a><a href="#certifications">Certifications</a
-        ><a href="#skills">Skills</a>
+        ><a href="#skills">Skills</a
+        ><a class="res-link" href="resources.html">Resources</a>
       </div>
       <div class="theme">
         <button id="menu" aria-expanded="false" aria-controls="panel">Theme</button>
@@ -793,14 +814,36 @@
           );
       }
       const mode = document.getElementById("mode");
+      function save(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {}
+      }
+      // Show the saved choice on the switch and colour dots
+      function sync() {
+        mode.setAttribute("aria-checked", !root.classList.contains("light"));
+        const c = root.style.getPropertyValue("--c").trim();
+        document
+          .querySelectorAll(".sw")
+          .forEach((s) => s.setAttribute("aria-pressed", s.dataset.c === c));
+      }
+      sync();
+      // Update the page when you come back with the browser's Back button
+      addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
       mode.onclick = (e) =>
-        animate(e, () => mode.setAttribute("aria-checked", !root.classList.toggle("light")));
+        animate(e, () => {
+          save("mode", root.classList.toggle("light") ? "light" : "dark");
+          sync();
+        });
       document.querySelectorAll(".sw").forEach(
         (b) =>
           (b.onclick = (e) =>
             animate(e, () => {
               root.style.setProperty("--c", b.dataset.c);
               root.classList.add("tint");
+              save("colour", b.dataset.c);
               document
                 .querySelectorAll(".sw")
                 .forEach((s) => s.setAttribute("aria-pressed", s === b));
