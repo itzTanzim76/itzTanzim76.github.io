@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resources | Tanzim Ahmed Taukir</title>
+    <link rel="icon" type="image/jpeg" href="1.jpg" />
+    <link rel="apple-touch-icon" href="1.jpg" />
+    <meta
+      name="description"
+      content="Useful resource links shared by Tanzim Ahmed Taukir."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+  RESOURCES PAGE. To add a link, search for "===== RESOURCE LINKS".
+-->
+<!-- ===== STYLES ===== -->
+    <style>
+      /* ----- Default colours (dark, then light) ----- */
+      :root {
+        color-scheme: dark;
+        --bg: #0d1320;
+        --card: #151e30;
+        --ink: #eef1f7;
+        --soft: #a7b1c6;
+        --line: #2a3650;
+        --accent: #f0a860;
+      }
+      :root.light {
+        color-scheme: light;
+        --bg: #f7f8fb;
+        --card: #fff;
+        --ink: #14213d;
+        --soft: #4f5b75;
+        --line: #d8deea;
+        --accent: #a4501f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.65 Outfit,
+          system-ui,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      a {
+        color: var(--accent);
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      nav .wrap {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        white-space: nowrap;
+        align-items: center;
+      }
+      nav a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 4px 12px;
+      }
+      header {
+        padding: 36px 0 8px;
+      }
+      .avatar {
+        width: clamp(180px, 20vw, 260px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        background: var(--card);
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        font-weight: 700;
+        overflow: hidden;
+        position: relative;
+      }
+      .avatar img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 10vw, 3.8rem);
+        line-height: 1.05;
+        margin: 18px 0 12px;
+      }
+      header p {
+        color: var(--soft);
+      }
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        padding: 8px 16px;
+        margin: 0 8px 8px 0;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      section {
+        padding-top: 48px;
+        scroll-margin-top: 40px;
+      }
+      h2 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 16px;
+      }
+      h3 {
+        font-size: 1.2rem;
+        line-height: 1.35;
+        margin: 0 0 6px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .card p {
+        margin: 6px 0;
+        color: var(--soft);
+      }
+      .tags span {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1px 10px;
+        margin: 4px 6px 0 0;
+        font-size: 0.85rem;
+        color: var(--soft);
+      }
+      .when {
+        color: var(--accent);
+        margin: 0 0 4px;
+        font-size: 0.95rem;
+      }
+      .time {
+        border-left: 2px solid var(--line);
+        padding-left: 20px;
+      }
+      .time h3 {
+        position: relative;
+        margin-top: 28px;
+      }
+      .time h3::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 7px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      ul {
+        padding-left: 20px;
+        margin: 8px 0;
+      }
+      footer {
+        margin-top: 40px;
+      }
+      /* Interactive grass at the very bottom of the page */
+      #grass {
+        display: block;
+        width: 100%;
+        height: 64px;
+      }
+      .gh {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 16px;
+        color: var(--ink);
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .gh i {
+        width: 22px;
+        height: 22px;
+        background: currentColor;
+        -webkit-mask: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)
+          center/contain no-repeat;
+        mask: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg) center/contain
+          no-repeat;
+        transition: transform 0.3s;
+      }
+      .gh:hover,
+      .gh:focus-visible,
+      .gh:active {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .gh:hover i,
+      .gh:focus-visible i,
+      .gh:active i {
+        transform: rotate(360deg) scale(1.15);
+      }
+      .gh i.in {
+        -webkit-mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg);
+        mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg);
+      }
+      .wrap {
+        max-width: 1280px;
+        padding: 0 5vw;
+      }
+      header p {
+        max-width: 60ch;
+        font-size: 1.15rem;
+      }
+      #projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 16px;
+      }
+      #projects h2 {
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      #projects .card {
+        margin: 0;
+      }
+      /* ----- Theme colour dots ----- */
+      .sw {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border-radius: 50%;
+        padding: 0;
+        border: 2px solid var(--ink);
+        background: var(--s);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .sw:hover,
+      .sw[aria-pressed="true"] {
+        transform: scale(1.3);
+      }
+      :root.tint {
+        --bg: color-mix(in srgb, var(--c) 30%, #06080d);
+        --card: color-mix(in srgb, var(--c) 45%, #0a0d14);
+        --line: color-mix(in srgb, var(--c) 65%, #555);
+        --accent: color-mix(in srgb, var(--c) 50%, #fff);
+      }
+      :root.tint.light {
+        --bg: color-mix(in srgb, var(--c) 10%, #fff);
+        --card: #fff;
+        --line: color-mix(in srgb, var(--c) 30%, #fff);
+        --accent: color-mix(in srgb, var(--c) 85%, #000);
+      }
+      body,
+      nav,
+      .card {
+        transition:
+          background-color 0.6s,
+          color 0.6s,
+          border-color 0.6s;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      nav .wrap {
+        max-width: none;
+        padding-right: 120px;
+      }
+      .theme {
+        position: absolute;
+        right: 20px;
+        top: 8px;
+      }
+      #panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 200px;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.9);
+        transform-origin: top right;
+        transition: 0.3s;
+      }
+      .theme.open #panel {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+      }
+      #mode {
+        width: 76px;
+        height: 38px;
+        border-radius: 99px;
+        padding: 3px;
+        cursor: pointer;
+        background: var(--bg);
+      }
+      #mode i {
+        display: block;
+        position: relative;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #f5b942;
+        color: #14213d;
+        transform: none;
+        transition:
+          transform 0.5s cubic-bezier(0.6, -0.4, 0.3, 1.4),
+          background 0.5s;
+      }
+      #mode[aria-checked="true"] i {
+        transform: translateX(38px);
+        background: #cdd6f4;
+      }
+      #mode svg {
+        position: absolute;
+        inset: 5px;
+        width: 20px;
+        height: 20px;
+        transition: 0.5s;
+      }
+      #mode .moon,
+      #mode[aria-checked="true"] .sun {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.3);
+      }
+      #mode[aria-checked="true"] .moon {
+        opacity: 1;
+        transform: none;
+      }
+      /* ----- Side menu ----- */
+      nav {
+        min-height: 60px;
+      }
+      #burger {
+        position: absolute;
+        left: 20px;
+        top: 9px;
+        width: 44px;
+        height: 40px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+      #burger b {
+        display: block;
+        height: 2px;
+        background: var(--ink);
+        transition: 0.3s;
+      }
+      #burger[aria-expanded="true"] b:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      #burger[aria-expanded="true"] b:nth-child(2) {
+        opacity: 0;
+      }
+      #burger[aria-expanded="true"] b:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+      nav #links {
+        position: fixed;
+        left: 0;
+        top: 60px;
+        margin: 0;
+        width: min(260px, 80vw);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0 16px 16px 0;
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: 0.35s;
+      }
+      nav #links.open {
+        transform: none;
+        visibility: visible;
+      }
+      #links a {
+        padding: 10px 0;
+      }
+      /* ----- Experience logos ----- */
+      .org {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .org img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        flex: none;
+      }
+      .org .erl {
+        background: #fff;
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .org .dc {
+        border-radius: 50%;
+      }
+      .time h3.org::before {
+        top: calc(50% - 6px);
+      }
+      /* ----- Resources link in the side menu ----- */
+      #links .res-link {
+        border-top: 1px solid var(--line);
+        margin-top: 8px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      /* ----- Resource cards ----- */
+      #resources {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 16px;
+        padding-top: 24px;
+      }
+      a.res {
+        display: block;
+        margin: 0;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      a.res:hover,
+      a.res:focus-visible {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      a.res span {
+        color: var(--accent);
+      }
+      main {
+        min-height: 45vh;
+      }
+      /* ----- Particle effect ----- */
+      #fx {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1; /* behind the cards, so stars never cover the text */
+      }
+    </style>
+    <script>
+      // Use the saved theme before the page is drawn
+      try {
+        const el = document.documentElement;
+        if (localStorage.getItem("mode") === "light") el.classList.add("light");
+        const c = localStorage.getItem("colour");
+        if (c) {
+          el.style.setProperty("--c", c);
+          el.classList.add("tint");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <!-- ===== MENU AND THEME BUTTON ===== -->
+    <nav>
+      <button id="burger" aria-expanded="false" aria-controls="links" aria-label="Menu">
+        <b></b><b></b><b></b>
+      </button>
+      <div class="wrap" id="links">
+        <a href="index.html#education">Education</a><a href="index.html#research">Research</a
+        ><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a
+        ><a href="index.html#leadership">Leadership</a><a href="index.html#certifications">Certifications</a
+        ><a href="index.html#skills">Skills</a
+        ><a class="res-link" href="resources.html">Resources</a>
+      </div>
+      <div class="theme">
+        <button id="menu" aria-expanded="false" aria-controls="panel">Theme</button>
+        <div id="panel">
+          <span>Colours</span>
+          <div class="row">
+            <button
+              class="sw"
+              style="--s: #a8323e"
+              data-c="#A8323E"
+              aria-label="Colour #A8323E"
+              aria-pressed="false"
+            ></button
+            ><button
+              class="sw"
+              style="--s: #5c81fe"
+              data-c="#5C81FE"
+              aria-label="Colour #5C81FE"
+              aria-pressed="false"
+            ></button
+            ><button
+              class="sw"
+              style="--s: #277148"
+              data-c="#277148"
+              aria-label="Colour #277148"
+              aria-pressed="false"
+            ></button
+            ><button
+              class="sw"
+              style="--s: #646464"
+              data-c="#646464"
+              aria-label="Colour #646464"
+              aria-pressed="false"
+            ></button>
+          </div>
+          <button id="mode" role="switch" aria-checked="true" aria-label="Dark theme">
+            <i
+              ><svg
+                class="sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                /></svg
+              ><svg class="moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 15A9 9 0 019 4a9 9 0 1011 11z" /></svg
+            ></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="wrap">
+        <h1>Resources</h1>
+        <p>Files and links I want to share. Tap a card to open it.</p>
+        <a class="btn" href="index.html">&larr; Back to home</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <!-- ===== RESOURCE LINKS =====
+        To add one: copy everything from <a class="card res" to </a>,
+        paste it below, then change the link, title and description.
+      -->
+      <section id="resources">
+        <a class="card res" href="https://mega.nz/folder/n3I3jagB#x3TSMJI0Vse72q0pOltSDQ" target="_blank" rel="noopener">
+          <h3>IIUC</h3>
+          <p>This folder contains my documents, notes as well as materials for IIUC EEE.</p>
+          <span>Open link &nearr;</span>
+        </a>
+      </section>
+    </main>
+    <!-- ===== FOOTER: last updated date ===== -->
+    <footer><canvas id="grass" aria-hidden="true"></canvas></footer>
+    <!-- ===== SCRIPT ===== -->
+    <script>
+      // Theme change animation, light/dark slider and colour dots
+      const root = document.documentElement;
+      function animate(e, change) {
+        if (
+          !document.startViewTransition ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          change();
+          return;
+        }
+        const x = e.clientX,
+          y = e.clientY,
+          r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document
+          .startViewTransition(change)
+          .ready.then(() =>
+            root.animate(
+              { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+              {
+                duration: 700,
+                easing: "ease-in-out",
+                pseudoElement: "::view-transition-new(root)",
+              },
+            ),
+          );
+      }
+      const mode = document.getElementById("mode");
+      function save(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {}
+      }
+      // Show the saved choice on the switch and colour dots
+      function sync() {
+        mode.setAttribute("aria-checked", !root.classList.contains("light"));
+        const c = root.style.getPropertyValue("--c").trim();
+        document
+          .querySelectorAll(".sw")
+          .forEach((s) => s.setAttribute("aria-pressed", s.dataset.c === c));
+      }
+      sync();
+      // Update the page when you come back with the browser's Back button
+      addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
+      mode.onclick = (e) =>
+        animate(e, () => {
+          save("mode", root.classList.toggle("light") ? "light" : "dark");
+          sync();
+        });
+      document.querySelectorAll(".sw").forEach(
+        (b) =>
+          (b.onclick = (e) =>
+            animate(e, () => {
+              root.style.setProperty("--c", b.dataset.c);
+              root.classList.add("tint");
+              save("colour", b.dataset.c);
+              document
+                .querySelectorAll(".sw")
+                .forEach((s) => s.setAttribute("aria-pressed", s === b));
+            })),
+      );
+      // Theme button: open and close
+      const theme = document.querySelector(".theme"),
+        menu = document.getElementById("menu");
+      function open(v) {
+        theme.classList.toggle("open", v);
+        menu.setAttribute("aria-expanded", v);
+      }
+      menu.onclick = () => open(!theme.classList.contains("open"));
+      document.addEventListener("click", (e) => {
+        if (!theme.contains(e.target)) open(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") open(false);
+      });
+      // Side menu: open and close
+      const burger = document.getElementById("burger"),
+        links = document.getElementById("links");
+      function side(v) {
+        links.classList.toggle("open", v);
+        burger.setAttribute("aria-expanded", v);
+      }
+      burger.onclick = () => side(!links.classList.contains("open"));
+      document.addEventListener("click", (e) => {
+        if (!burger.contains(e.target) && (!links.contains(e.target) || e.target.closest("a")))
+          side(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") side(false);
+      });
+      // Firefly effect: glowing dots that wander, blink, and fly away from the mouse
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const cv = document.getElementById("fx"),
+          g = cv.getContext("2d"),
+          mouse = { x: -999, y: -999 };
+        let w, h, flies = [], dpr = 1;
+        function size() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = innerWidth;
+          h = innerHeight;
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = Math.min(55, Math.round((w * h) / 24000));
+          flies = Array.from({ length: n }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            a: Math.random() * 6.28, // direction
+            v: Math.random() * 0.5 + 0.25, // speed
+            vx: 0,
+            vy: 0,
+            r: Math.random() * 1.5 + 1.5,
+            t: Math.random() * 6.28, // blink position
+            sp: Math.random() * 0.02 + 0.01, // blink speed
+          }));
+        }
+        function move(x, y) {
+          mouse.x = x;
+          mouse.y = y;
+        }
+        addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+        addEventListener("touchmove", (e) => move(e.touches[0].clientX, e.touches[0].clientY), {
+          passive: true,
+        });
+        addEventListener("mouseout", () => move(-999, -999));
+        addEventListener("touchend", () => move(-999, -999));
+        addEventListener("resize", size);
+        function draw() {
+          requestAnimationFrame(draw);
+          if (document.hidden) return;
+          g.clearRect(0, 0, w, h);
+          const light = root.classList.contains("light");
+          // Warm yellow glow in dark mode. In light mode use the accent colour so it can be seen.
+          const col = light
+            ? getComputedStyle(root).getPropertyValue("--accent").trim() || "#a4501f"
+            : "#ffe36e";
+          g.globalCompositeOperation = light ? "source-over" : "lighter";
+          g.fillStyle = col;
+          for (const f of flies) {
+            const dx = f.x - mouse.x,
+              dy = f.y - mouse.y,
+              dist = Math.hypot(dx, dy),
+              near = dist < 170 ? (170 - dist) / 170 : 0;
+            // wander smoothly
+            f.a += (Math.random() - 0.5) * 0.25;
+            if (near && dist > 0) {
+              f.vx += (dx / dist) * near * 0.35;
+              f.vy += (dy / dist) * near * 0.35;
+            }
+            f.vx *= 0.94;
+            f.vy *= 0.94;
+            f.x += Math.cos(f.a) * f.v + f.vx;
+            f.y += Math.sin(f.a) * f.v + f.vy;
+            if (f.x < -10) f.x = w + 10;
+            else if (f.x > w + 10) f.x = -10;
+            if (f.y < -10) f.y = h + 10;
+            else if (f.y > h + 10) f.y = -10;
+            // slow blink, brighter near the mouse
+            f.t += f.sp;
+            const blink = Math.pow(0.5 + 0.5 * Math.sin(f.t), 2),
+              glow = Math.min(1, 0.15 + 0.85 * blink + near * 0.4),
+              rad = f.r * (5 + near * 4);
+            g.globalAlpha = glow * (light ? 0.5 : 0.6);
+            const grad = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+            grad.addColorStop(0, col);
+            grad.addColorStop(1, "transparent");
+            g.fillStyle = grad;
+            g.beginPath();
+            g.arc(f.x, f.y, rad, 0, 6.2832);
+            g.fill();
+            // bright centre
+            g.globalAlpha = Math.min(1, glow + 0.2);
+            g.fillStyle = light ? col : "#fffbe0";
+            g.beginPath();
+            g.arc(f.x, f.y, f.r * 0.7, 0, 6.2832);
+            g.fill();
+          }
+          g.globalAlpha = 1;
+          g.globalCompositeOperation = "source-over";
+        }
+        size();
+        draw();
+      })();
+      // Interactive grass: blades sway in the wind and bend away from the mouse
+      (() => {
+        const cv = document.getElementById("grass"),
+          g = cv.getContext("2d"),
+          still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+          mouse = { x: -999, y: -999 };
+        let w, h, blades = [], dpr = 1;
+        function size() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = cv.clientWidth;
+          h = cv.clientHeight;
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          blades = [];
+          for (let x = 0; x < w + 8; x += 6 + Math.random() * 3)
+            blades.push({
+              x: x,
+              h: 16 + Math.random() * 30,
+              w: 3 + Math.random() * 2.5,
+              bend: 0,
+              c: Math.random() < 0.5 ? "#42a064" : "#2b7447",
+              ph: Math.random() * 6.28,
+            });
+        }
+        function move(x, y) {
+          mouse.x = x;
+          mouse.y = y;
+        }
+        addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+        addEventListener("touchmove", (e) => move(e.touches[0].clientX, e.touches[0].clientY), {
+          passive: true,
+        });
+        addEventListener("mouseout", () => move(-999, -999));
+        addEventListener("touchend", () => move(-999, -999));
+        addEventListener("resize", size);
+        function draw(time) {
+          if (!still) requestAnimationFrame(draw);
+          if (document.hidden) return;
+          const r = cv.getBoundingClientRect();
+          if (r.top > innerHeight || r.bottom < 0) return;
+          g.clearRect(0, 0, w, h);
+          for (const b of blades) {
+            // gentle wind
+            let target = still ? 0 : Math.sin(time / 900 + b.x * 0.02 + b.ph * 0.2) * 4;
+            // push away from the mouse
+            const bx = r.left + b.x,
+              by = r.bottom - b.h / 2,
+              dx = bx - mouse.x,
+              dist = Math.hypot(dx, by - mouse.y);
+            if (dist < 90) target += Math.sign(dx || 1) * ((90 - dist) / 90) * 30;
+            b.bend += (target - b.bend) * 0.12;
+            g.fillStyle = b.c;
+            g.beginPath();
+            g.moveTo(b.x - b.w, h);
+            g.quadraticCurveTo(b.x - b.w / 2 + b.bend * 0.3, h - b.h * 0.6, b.x + b.bend, h - b.h);
+            g.quadraticCurveTo(b.x + b.w / 2 + b.bend * 0.3, h - b.h * 0.6, b.x + b.w, h);
+            g.fill();
+          }
+        }
+        size();
+        requestAnimationFrame(draw);
+      })();
+    </script>
+  </body>
+</html>
