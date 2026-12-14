@@ -193,9 +193,12 @@
       }
       footer {
         margin-top: 40px;
-        padding: 24px 0;
-        border-top: 1px solid var(--line);
-        color: var(--soft);
+      }
+      /* Interactive grass at the very bottom of the page */
+      #grass {
+        display: block;
+        width: 100%;
+        height: 64px;
       }
       .gh {
         display: inline-flex;
@@ -760,7 +763,7 @@
       </section>
     </main>
     <!-- ===== FOOTER: last updated date ===== -->
-    <footer><div class="wrap">Halishahar, Chattogram. Last updated December 2026.</div></footer>
+    <footer><canvas id="grass" aria-hidden="true"></canvas></footer>
     <!-- ===== SCRIPT ===== -->
     <script>
       // Theme change animation, light/dark slider and colour dots
@@ -832,13 +835,13 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") side(false);
       });
-      // Star effect: twinkling stars that move away from the mouse and glow near it
+      // Firefly effect: glowing dots that wander, blink, and fly away from the mouse
       (() => {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const cv = document.getElementById("fx"),
           g = cv.getContext("2d"),
           mouse = { x: -999, y: -999 };
-        let w, h, dots = [], dpr = 1;
+        let w, h, flies = [], dpr = 1;
         function size() {
           dpr = Math.min(devicePixelRatio || 1, 2);
           w = innerWidth;
@@ -846,15 +849,17 @@
           cv.width = w * dpr;
           cv.height = h * dpr;
           g.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const n = Math.min(130, Math.round((w * h) / 12000));
-          dots = Array.from({ length: n }, () => ({
+          const n = Math.min(55, Math.round((w * h) / 24000));
+          flies = Array.from({ length: n }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: (Math.random() - 0.5) * 0.25,
-            r: Math.random() * 1.6 + 0.6,
-            t: Math.random() * 6.28,
-            sp: Math.random() * 0.03 + 0.01,
+            a: Math.random() * 6.28, // direction
+            v: Math.random() * 0.5 + 0.25, // speed
+            vx: 0,
+            vy: 0,
+            r: Math.random() * 1.5 + 1.5,
+            t: Math.random() * 6.28, // blink position
+            sp: Math.random() * 0.02 + 0.01, // blink speed
           }));
         }
         function move(x, y) {
@@ -868,63 +873,124 @@
         addEventListener("mouseout", () => move(-999, -999));
         addEventListener("touchend", () => move(-999, -999));
         addEventListener("resize", size);
-        // A four-point sparkle shape
-        function sparkle(x, y, s) {
-          g.beginPath();
-          g.moveTo(x, y - s);
-          g.quadraticCurveTo(x, y, x + s, y);
-          g.quadraticCurveTo(x, y, x, y + s);
-          g.quadraticCurveTo(x, y, x - s, y);
-          g.quadraticCurveTo(x, y, x, y - s);
-          g.fill();
-        }
         function draw() {
           requestAnimationFrame(draw);
           if (document.hidden) return;
           g.clearRect(0, 0, w, h);
-          // White stars in dark mode. In light mode white would be invisible, so use the accent colour.
-          const col = root.classList.contains("light")
+          const light = root.classList.contains("light");
+          // Warm yellow glow in dark mode. In light mode use the accent colour so it can be seen.
+          const col = light
             ? getComputedStyle(root).getPropertyValue("--accent").trim() || "#a4501f"
-            : "#ffffff";
+            : "#ffe36e";
+          g.globalCompositeOperation = light ? "source-over" : "lighter";
           g.fillStyle = col;
-          g.shadowColor = col;
-          for (const d of dots) {
-            const dx = d.x - mouse.x,
-              dy = d.y - mouse.y,
+          for (const f of flies) {
+            const dx = f.x - mouse.x,
+              dy = f.y - mouse.y,
               dist = Math.hypot(dx, dy),
-              near = dist < 160 ? (160 - dist) / 160 : 0;
+              near = dist < 170 ? (170 - dist) / 170 : 0;
+            // wander smoothly
+            f.a += (Math.random() - 0.5) * 0.25;
             if (near && dist > 0) {
-              d.vx += (dx / dist) * near * 0.5;
-              d.vy += (dy / dist) * near * 0.5;
+              f.vx += (dx / dist) * near * 0.35;
+              f.vy += (dy / dist) * near * 0.35;
             }
-            d.vx *= 0.97;
-            d.vy *= 0.97;
-            if (Math.abs(d.vx) < 0.1) d.vx += (Math.random() - 0.5) * 0.015;
-            if (Math.abs(d.vy) < 0.1) d.vy += (Math.random() - 0.5) * 0.015;
-            d.x += d.vx;
-            d.y += d.vy;
-            if (d.x < 0) d.x = w;
-            else if (d.x > w) d.x = 0;
-            if (d.y < 0) d.y = h;
-            else if (d.y > h) d.y = 0;
-            d.t += d.sp;
-            // twinkle, and shine brighter and bigger near the mouse
-            const tw = 0.5 + 0.5 * Math.sin(d.t);
-            g.globalAlpha = Math.min(1, 0.25 + 0.5 * tw + near * 0.5);
-            g.shadowBlur = 6 + near * 14;
-            const s = d.r * (1 + near * 1.2);
-            if (d.r > 1.5) sparkle(d.x, d.y, s * 3.2);
-            else {
-              g.beginPath();
-              g.arc(d.x, d.y, s, 0, 6.2832);
-              g.fill();
-            }
+            f.vx *= 0.94;
+            f.vy *= 0.94;
+            f.x += Math.cos(f.a) * f.v + f.vx;
+            f.y += Math.sin(f.a) * f.v + f.vy;
+            if (f.x < -10) f.x = w + 10;
+            else if (f.x > w + 10) f.x = -10;
+            if (f.y < -10) f.y = h + 10;
+            else if (f.y > h + 10) f.y = -10;
+            // slow blink, brighter near the mouse
+            f.t += f.sp;
+            const blink = Math.pow(0.5 + 0.5 * Math.sin(f.t), 2),
+              glow = Math.min(1, 0.15 + 0.85 * blink + near * 0.4),
+              rad = f.r * (5 + near * 4);
+            g.globalAlpha = glow * (light ? 0.5 : 0.6);
+            const grad = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+            grad.addColorStop(0, col);
+            grad.addColorStop(1, "transparent");
+            g.fillStyle = grad;
+            g.beginPath();
+            g.arc(f.x, f.y, rad, 0, 6.2832);
+            g.fill();
+            // bright centre
+            g.globalAlpha = Math.min(1, glow + 0.2);
+            g.fillStyle = light ? col : "#fffbe0";
+            g.beginPath();
+            g.arc(f.x, f.y, f.r * 0.7, 0, 6.2832);
+            g.fill();
           }
           g.globalAlpha = 1;
-          g.shadowBlur = 0;
+          g.globalCompositeOperation = "source-over";
         }
         size();
         draw();
+      })();
+      // Interactive grass: blades sway in the wind and bend away from the mouse
+      (() => {
+        const cv = document.getElementById("grass"),
+          g = cv.getContext("2d"),
+          still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+          mouse = { x: -999, y: -999 };
+        let w, h, blades = [], dpr = 1;
+        function size() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = cv.clientWidth;
+          h = cv.clientHeight;
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          blades = [];
+          for (let x = 0; x < w + 8; x += 6 + Math.random() * 3)
+            blades.push({
+              x: x,
+              h: 16 + Math.random() * 30,
+              w: 3 + Math.random() * 2.5,
+              bend: 0,
+              c: Math.random() < 0.5 ? "#42a064" : "#2b7447",
+              ph: Math.random() * 6.28,
+            });
+        }
+        function move(x, y) {
+          mouse.x = x;
+          mouse.y = y;
+        }
+        addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+        addEventListener("touchmove", (e) => move(e.touches[0].clientX, e.touches[0].clientY), {
+          passive: true,
+        });
+        addEventListener("mouseout", () => move(-999, -999));
+        addEventListener("touchend", () => move(-999, -999));
+        addEventListener("resize", size);
+        function draw(time) {
+          if (!still) requestAnimationFrame(draw);
+          if (document.hidden) return;
+          const r = cv.getBoundingClientRect();
+          if (r.top > innerHeight || r.bottom < 0) return;
+          g.clearRect(0, 0, w, h);
+          for (const b of blades) {
+            // gentle wind
+            let target = still ? 0 : Math.sin(time / 900 + b.x * 0.02 + b.ph * 0.2) * 4;
+            // push away from the mouse
+            const bx = r.left + b.x,
+              by = r.bottom - b.h / 2,
+              dx = bx - mouse.x,
+              dist = Math.hypot(dx, by - mouse.y);
+            if (dist < 90) target += Math.sign(dx || 1) * ((90 - dist) / 90) * 30;
+            b.bend += (target - b.bend) * 0.12;
+            g.fillStyle = b.c;
+            g.beginPath();
+            g.moveTo(b.x - b.w, h);
+            g.quadraticCurveTo(b.x - b.w / 2 + b.bend * 0.3, h - b.h * 0.6, b.x + b.bend, h - b.h);
+            g.quadraticCurveTo(b.x + b.w / 2 + b.bend * 0.3, h - b.h * 0.6, b.x + b.w, h);
+            g.fill();
+          }
+        }
+        size();
+        requestAnimationFrame(draw);
       })();
     </script>
   </body>
