@@ -63,10 +63,19 @@ nav .wrap{max-width:none;padding-right:120px}
 #mode svg{position:absolute;inset:5px;width:20px;height:20px;transition:.5s}
 #mode .moon,#mode[aria-checked=true] .sun{opacity:0;transform:rotate(-180deg) scale(.3)}
 #mode[aria-checked=true] .moon{opacity:1;transform:none}
+nav{min-height:60px}
+#burger{position:absolute;left:20px;top:9px;width:44px;height:40px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+#burger b{display:block;height:2px;background:var(--ink);transition:.3s}
+#burger[aria-expanded=true] b:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#burger[aria-expanded=true] b:nth-child(2){opacity:0}
+#burger[aria-expanded=true] b:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav #links{position:fixed;left:0;top:60px;margin:0;width:min(260px,80vw);max-height:calc(100dvh - 60px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:0 0 16px 0;transform:translateX(-105%);visibility:hidden;transition:.35s}
+nav #links.open{transform:none;visibility:visible}
+#links a{padding:10px 0}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#education">Education</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a></div><div class="theme"><button id="menu" aria-expanded="false" aria-controls="panel">Theme</button><div id="panel"><span>Colours</span><div class="row"><button class="sw" style="--s:#A8323E" data-c="#A8323E" aria-label="Colour #A8323E" aria-pressed="false"></button><button class="sw" style="--s:#5C81FE" data-c="#5C81FE" aria-label="Colour #5C81FE" aria-pressed="false"></button><button class="sw" style="--s:#277148" data-c="#277148" aria-label="Colour #277148" aria-pressed="false"></button><button class="sw" style="--s:#646464" data-c="#646464" aria-label="Colour #646464" aria-pressed="false"></button></div><button id="mode" role="switch" aria-checked="true" aria-label="Dark theme"><i><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A9 9 0 019 4a9 9 0 1011 11z"/></svg></i></button></div></div></nav>
+<nav><button id="burger" aria-expanded="false" aria-controls="links" aria-label="Menu"><b></b><b></b><b></b></button><div class="wrap" id="links"><a href="#education">Education</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a></div><div class="theme"><button id="menu" aria-expanded="false" aria-controls="panel">Theme</button><div id="panel"><span>Colours</span><div class="row"><button class="sw" style="--s:#A8323E" data-c="#A8323E" aria-label="Colour #A8323E" aria-pressed="false"></button><button class="sw" style="--s:#5C81FE" data-c="#5C81FE" aria-label="Colour #5C81FE" aria-pressed="false"></button><button class="sw" style="--s:#277148" data-c="#277148" aria-label="Colour #277148" aria-pressed="false"></button><button class="sw" style="--s:#646464" data-c="#646464" aria-label="Colour #646464" aria-pressed="false"></button></div><button id="mode" role="switch" aria-checked="true" aria-label="Dark theme"><i><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A9 9 0 019 4a9 9 0 1011 11z"/></svg></i></button></div></div></nav>
 <header><div class="wrap">
 <div class="avatar">TA<img src="photo.jpg" alt="Tanzim Ahmed Taukir" onerror="this.remove()"></div>
 <h1>Tanzim Ahmed Taukir</h1>
@@ -163,6 +172,11 @@ function open(v){theme.classList.toggle('open',v);menu.setAttribute('aria-expand
 menu.onclick=()=>open(!theme.classList.contains('open'));
 document.addEventListener('click',e=>{if(!theme.contains(e.target))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const burger=document.getElementById('burger'),links=document.getElementById('links');
+function side(v){links.classList.toggle('open',v);burger.setAttribute('aria-expanded',v)}
+burger.onclick=()=>side(!links.classList.contains('open'));
+document.addEventListener('click',e=>{if(!burger.contains(e.target)&&(!links.contains(e.target)||e.target.closest('a')))side(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')side(false)});
 </script>
 </body>
 </html>
