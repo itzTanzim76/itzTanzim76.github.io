@@ -608,6 +608,26 @@
         stroke-linejoin: round;
       }
 
+      /* ----- Project pictures ----- */
+      .shots {
+        display: flex;
+        gap: 8px;
+        margin: 10px 0 6px;
+      }
+      .shots a {
+        flex: 1;
+        min-width: 0;
+      }
+      .shots img {
+        display: block;
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
       /* ===== PDF viewer popup ===== */
       .gh i.pdf {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l6 6v14H6z M14 2v6h6' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 14h6M9 18h6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -837,7 +857,9 @@
           style="margin: 0 8px 8px 0; vertical-align: top"
           href="https://github.com/itzTanzim76"
           ><i aria-hidden="true"></i>GitHub</a
-        ><a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a>
+        ><a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a
+        ><a class="btn" href="docs/Tanzim_Ahmed_Taukir_CV.pdf" data-pdf="docs/Tanzim_Ahmed_Taukir_CV.pdf"
+           data-title="CV">CV</a>
       </div>
     </header>
     <main class="wrap">
@@ -867,6 +889,11 @@
             Mohammad Nafiz Hossain, <strong>Tanzim Ahmed Taukir</strong>, Mohammad Sultan Shah
             Saimon, Md Mishfer Alam, Md. Sayem-ur-Rahman, Abdullah Al Muntasir
           </p>
+          <p>
+            Finding: a rolling-horizon greedy scheduler cut annual charging cost by 7.82% against
+            rule-based charging but left the most energy unserved. No scheduler passed 72%
+            satisfaction, mainly because the feeder was undersized.
+          </p>
           <a class="gh" href="https://lnkd.in/p/gcWHW87N" target="_blank" rel="noopener"
             ><i class="in" aria-hidden="true"></i>View on LinkedIn</a
           >
@@ -886,6 +913,10 @@
             Team project for a VLSI course: transistor level static CMOS design, simulated in
             LTspice and laid out in Microwind.
           </p>
+          <div class="shots">
+            <a href="img/comparator-schematic.jpg" target="_blank" rel="noopener"><img src="img/comparator-schematic.jpg" alt="LTspice schematic of the A equals B circuit" loading="lazy" /></a>
+            <a href="img/comparator-layout.jpg" target="_blank" rel="noopener"><img src="img/comparator-layout.jpg" alt="Microwind layout of the A greater than B circuit" loading="lazy" /></a>
+          </div>
           <div class="tags"><span>LTspice</span><span>Microwind</span><span>VLSI</span></div>
           <a
             class="gh"
@@ -922,11 +953,30 @@
           >
         </div>
         <div class="card">
+          <h3>Solar radiation prediction</h3>
+          <p>A bidirectional GRU model that forecasts daily solar radiation.</p>
+          <div class="shots">
+            <a href="img/solar-forecast.jpg" target="_blank" rel="noopener"><img src="img/solar-forecast.jpg" alt="Training, validation and forecast plots" loading="lazy" /></a>
+          </div>
+          <div class="tags"><span>Python</span><span>GRU</span></div>
+          <a
+            class="gh"
+            href="https://github.com/itzTanzim76/Solar-Radiation-Prediction"
+            target="_blank"
+            rel="noopener"
+            ><i aria-hidden="true"></i>View on GitHub</a
+          >
+        </div>
+        <div class="card">
           <h3>Arduino based automated incubator</h3>
           <p>
             Course project for Microprocessor and Interfacing Sessional. It reads temperature and
             humidity, switches a heater bulb and fan with a relay, and shows live readings on an LCD.
           </p>
+          <div class="shots">
+            <a href="img/incubator-build.jpg" target="_blank" rel="noopener"><img src="img/incubator-build.jpg" alt="Built incubator with its control circuit" loading="lazy" /></a>
+            <a href="img/incubator-circuit.jpg" target="_blank" rel="noopener"><img src="img/incubator-circuit.jpg" alt="Proteus circuit diagram of the incubator" loading="lazy" /></a>
+          </div>
           <div class="tags"><span>Arduino</span><span>DHT11</span><span>Relay</span></div>
           <a
             class="gh"
@@ -943,6 +993,10 @@
             on a 7 segment display and controls a fan through a relay. Designed in Proteus and built
             on breadboards.
           </p>
+          <div class="shots">
+            <a href="img/step-monitor-build.jpg" target="_blank" rel="noopener"><img src="img/step-monitor-build.jpg" alt="Breadboard build showing a step number" loading="lazy" /></a>
+            <a href="img/step-monitor-circuit.jpg" target="_blank" rel="noopener"><img src="img/step-monitor-circuit.jpg" alt="Proteus simulation circuit" loading="lazy" /></a>
+          </div>
           <div class="tags"><span>Proteus</span><span>Digital Logic</span><span>555 Timer</span></div>
           <a
             class="gh"
@@ -984,6 +1038,9 @@
           <p>
             Smart conveyor belt that sorts items by colour and weight, shown at IIUC Techfest 2025.
           </p>
+          <div class="shots">
+            <a href="img/sorter.jpg" target="_blank" rel="noopener"><img src="img/sorter.jpg" alt="Conveyor belt sorter with servo gates and Arduino" loading="lazy" /></a>
+          </div>
           <div class="tags"><span>Automation</span><span>Sensors</span></div>
         </div>
         <div class="card">
