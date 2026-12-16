@@ -671,6 +671,54 @@
         border: 0;
         background: #e0e0e0;
       }
+
+      /* ===== Research tools cards and skill groups ===== */
+      #skills h3 {
+        font-size: 1rem;
+        margin: 0 0 2px;
+      }
+      #skills h3.sk {
+        margin-top: 16px;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 16px;
+      }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 20px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .tool:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .tool h3 {
+        margin: 0 0 2px;
+        font-size: 1.05rem;
+      }
+      .tool p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 0.9rem;
+      }
+      .tool i {
+        flex: none;
+        width: 36px;
+        height: 28px;
+        border-radius: 6px;
+        background: var(--accent);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Crect x='1' y='1' width='34' height='26' rx='4' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='5' y='6' width='12' height='16' rx='1.5'/%3E%3Crect x='20' y='6' width='11' height='7' rx='1.5'/%3E%3Crect x='20' y='15' width='11' height='7' rx='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Crect x='1' y='1' width='34' height='26' rx='4' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='5' y='6' width='12' height='16' rx='1.5'/%3E%3Crect x='20' y='6' width='11' height='7' rx='1.5'/%3E%3Crect x='20' y='15' width='11' height='7' rx='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
@@ -698,7 +746,7 @@
         <a href="#education">Education</a><a href="#research">Research</a
         ><a href="#projects">Projects</a><a href="#experience">Experience</a
         ><a href="#leadership">Leadership</a><a href="#certifications">Certifications</a
-        ><a href="#skills">Skills</a
+        ><a href="#tools">Research Tools</a><a href="#skills">Skills</a
         ><a class="res-link" href="resources.html">Resources</a>
       </div>
       <div class="theme">
@@ -910,7 +958,7 @@
           <h3 class="org">
             <img class="erl" src="erl.png" alt="" />Industrial Trainee, Eastern Refinery PLC
           </h3>
-          <p class="when">October - November 2026</p>
+          <p class="when">October 2026</p>
           <ul>
             <li>
               Two-week attachment covering crude oil processing, the Atmospheric Distillation Unit,
@@ -1003,20 +1051,60 @@
       </section>
 
       <!-- ===== SKILLS ===== -->
+      <!-- ===== RESEARCH TOOLS ===== -->
+      <section id="tools">
+        <h2>Research Tools</h2>
+        <div class="tools">
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>SCAPS-1D</h3><p>Solar cell device simulation</p></div>
+          </div>
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>Materials Studio</h3><p>Modelling and simulation</p></div>
+          </div>
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>VESTA</h3><p>Crystal structure visualisation</p></div>
+          </div>
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>VASP</h3><p>First-principles materials calculations</p></div>
+          </div>
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>OriginPro</h3><p>Graphs and data analysis</p></div>
+          </div>
+          <div class="tool">
+            <i aria-hidden="true"></i>
+            <div><h3>Google Colab</h3><p>Cloud notebooks for Python</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
       <section id="skills">
         <h2>Skills</h2>
         <div class="card">
-          <ul>
-            <li><strong>Programming:</strong> Python, Arduino, ESP32, OpenWeather API, LLM APIs</li>
-            <li>
-              <strong>Simulation:</strong> MATLAB, Proteus, Multisim, PowerWorld, LTspice, Microwind
-            </li>
-            <li>
-              <strong>Documents and design:</strong> Word, Excel, PowerPoint, Overleaf, Canva,
-              CapCut, Premiere Pro
-            </li>
-            <li><strong>Languages:</strong> Bangla, English, Hindi, Arabic</li>
-          </ul>
+          <h3>Programming</h3>
+          <div class="tags">
+            <span>Python</span><span>Arduino</span><span>ESP32</span><span>OpenWeather API</span
+            ><span>LLM APIs</span>
+          </div>
+          <h3 class="sk">Simulation</h3>
+          <div class="tags">
+            <span>MATLAB</span><span>Proteus</span><span>Multisim</span><span>PowerWorld</span
+            ><span>LTspice</span><span>Microwind</span>
+          </div>
+          <h3 class="sk">Documents and design</h3>
+          <div class="tags">
+            <span>Word</span><span>Excel</span><span>PowerPoint</span><span>Overleaf</span
+            ><span>Canva</span><span>CapCut</span><span>Premiere Pro</span>
+          </div>
+          <h3 class="sk">Languages</h3>
+          <div class="tags">
+            <span>Bangla</span><span>English</span><span>Hindi (Conversational)</span>
+          </div>
         </div>
       </section>
     </main>
