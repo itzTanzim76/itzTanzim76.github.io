@@ -628,7 +628,7 @@
       .card .gh + .gh {
         margin-left: 8px;
       }
-      #pdf-dialog {
+      :is(#pdf-dialog, #img-dialog) {
         width: min(1000px, 94vw);
         height: min(88vh, 900px);
         max-width: none;
@@ -641,30 +641,30 @@
         color: var(--ink);
         overflow: hidden;
       }
-      #pdf-dialog[open] {
+      :is(#pdf-dialog, #img-dialog)[open] {
         display: flex;
         flex-direction: column;
       }
-      #pdf-dialog::backdrop {
+      :is(#pdf-dialog, #img-dialog)::backdrop {
         background: rgba(0, 0, 0, 0.6);
         backdrop-filter: blur(3px);
       }
-      #pdf-dialog .bar {
+      :is(#pdf-dialog, #img-dialog) .bar {
         display: flex;
         align-items: center;
         gap: 10px;
         padding: 12px 16px;
         border-bottom: 1px solid var(--line);
       }
-      #pdf-dialog .bar strong {
+      :is(#pdf-dialog, #img-dialog) .bar strong {
         flex: 1;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      #pdf-dialog .bar a,
-      #pdf-dialog .bar button {
+      :is(#pdf-dialog, #img-dialog) .bar a,
+      :is(#pdf-dialog, #img-dialog) .bar button {
         font: inherit;
         font-size: 0.9rem;
         padding: 6px 14px;
@@ -677,10 +677,10 @@
         white-space: nowrap;
         transition: 0.2s;
       }
-      #pdf-dialog .bar a:hover,
-      #pdf-dialog .bar button:hover,
-      #pdf-dialog .bar a:focus-visible,
-      #pdf-dialog .bar button:focus-visible {
+      :is(#pdf-dialog, #img-dialog) .bar a:hover,
+      :is(#pdf-dialog, #img-dialog) .bar button:hover,
+      :is(#pdf-dialog, #img-dialog) .bar a:focus-visible,
+      :is(#pdf-dialog, #img-dialog) .bar button:focus-visible {
         border-color: var(--accent);
         color: var(--accent);
       }
@@ -689,6 +689,36 @@
         width: 100%;
         border: 0;
         background: #e0e0e0;
+      }
+
+      /* ----- Picture popup with zoom ----- */
+      .shots a {
+        cursor: zoom-in;
+      }
+      @media (max-width: 560px) {
+        #img-dialog .bar {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+        #img-dialog .bar strong {
+          flex-basis: 100%;
+        }
+      }
+      #img-stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        overflow: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-x pan-y;
+        cursor: grab;
+      }
+      #img-stage img {
+        margin: auto;
+        flex: none;
+        max-width: none;
+        user-select: none;
+        -webkit-user-drag: none;
       }
 
       /* ===== Research tools cards and skill groups ===== */
@@ -904,7 +934,7 @@
             LTspice and laid out in Microwind.
           </p>
           <div class="shots">
-            <a href="img/comparator-a-equals-b.jpg" target="_blank" rel="noopener"><img src="img/comparator-a-equals-b.jpg" alt="Microwind layout of the A equals B circuit" loading="lazy" /></a>
+            <a href="img/comparator-a-equals-b.jpg"><img src="img/comparator-a-equals-b.jpg" alt="Microwind layout of the A equals B circuit" loading="lazy" /></a>
           </div>
           <div class="tags"><span>LTspice</span><span>Microwind</span><span>VLSI</span></div>
           <a
@@ -945,7 +975,7 @@
           <h3>Solar radiation prediction</h3>
           <p>A bidirectional GRU model that forecasts daily solar radiation.</p>
           <div class="shots">
-            <a href="img/solar-forecast.jpg" target="_blank" rel="noopener"><img src="img/solar-forecast.jpg" alt="Training, validation and forecast plots" loading="lazy" /></a>
+            <a href="img/solar-forecast.jpg"><img src="img/solar-forecast.jpg" alt="Training, validation and forecast plots" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Python</span><span>GRU</span></div>
           <a
@@ -963,7 +993,7 @@
             humidity, switches a heater bulb and fan with a relay, and shows live readings on an LCD.
           </p>
           <div class="shots">
-            <a href="img/incubator-circuit.jpg" target="_blank" rel="noopener"><img src="img/incubator-circuit.jpg" alt="Proteus circuit diagram of the incubator" loading="lazy" /></a>
+            <a href="img/incubator-circuit.jpg"><img src="img/incubator-circuit.jpg" alt="Proteus circuit diagram of the incubator" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Arduino</span><span>DHT11</span><span>Relay</span></div>
           <a
@@ -982,7 +1012,7 @@
             on breadboards.
           </p>
           <div class="shots">
-            <a href="img/step-monitor-circuit.jpg" target="_blank" rel="noopener"><img src="img/step-monitor-circuit.jpg" alt="Proteus simulation circuit" loading="lazy" /></a>
+            <a href="img/step-monitor-circuit.jpg"><img src="img/step-monitor-circuit.jpg" alt="Proteus simulation circuit" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Proteus</span><span>Digital Logic</span><span>555 Timer</span></div>
           <a
@@ -1004,7 +1034,7 @@
           <h3>Robo-soccer and line following robots</h3>
           <p>Built for IIUC Techfest 2025.</p>
           <div class="shots">
-            <a href="img/line-follower.jpg" target="_blank" rel="noopener"><img src="img/line-follower.jpg" alt="Line following robot with sensor bar and OLED menu" loading="lazy" /></a>
+            <a href="img/line-follower.jpg"><img src="img/line-follower.jpg" alt="Line following robot with sensor bar and OLED menu" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Robotics</span><span>Embedded</span></div>
           <a class="gh" href="https://lnkd.in/p/gTUeNqJu" target="_blank" rel="noopener"
@@ -1015,7 +1045,7 @@
           <h3>Multi-provider LLM backend</h3>
           <p>Built with Odysseus using several language models.</p>
           <div class="shots">
-            <a href="img/odysseus.jpg" target="_blank" rel="noopener"><img src="img/odysseus.jpg" alt="Odysseus chat window running in a browser" loading="lazy" /></a>
+            <a href="img/odysseus.jpg"><img src="img/odysseus.jpg" alt="Odysseus chat window running in a browser" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Llama</span><span>Gemma</span><span>Phi-2</span></div>
           <a
@@ -1032,7 +1062,7 @@
             Smart conveyor belt that sorts items by colour and weight, shown at IIUC Techfest 2025.
           </p>
           <div class="shots">
-            <a href="img/sorter.jpg" target="_blank" rel="noopener"><img src="img/sorter.jpg" alt="Conveyor belt sorter with servo gates and Arduino" loading="lazy" /></a>
+            <a href="img/sorter.jpg"><img src="img/sorter.jpg" alt="Conveyor belt sorter with servo gates and Arduino" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Automation</span><span>Sensors</span></div>
         </div>
@@ -1231,6 +1261,18 @@
         <button type="button" id="pdf-close">Close</button>
       </div>
       <iframe id="pdf-frame" title="PDF viewer"></iframe>
+    </dialog>
+
+    <!-- Picture popup (used by the project pictures) -->
+    <dialog id="img-dialog" aria-labelledby="img-title">
+      <div class="bar">
+        <strong id="img-title">Picture</strong>
+        <button type="button" id="img-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="img-reset" aria-label="Reset zoom">100%</button>
+        <button type="button" id="img-in" aria-label="Zoom in">+</button>
+        <button type="button" id="img-close">Close</button>
+      </div>
+      <div id="img-stage"><img id="img-view" alt="" /></div>
     </dialog>
 
     <script>
@@ -1506,6 +1548,109 @@
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           }),
         );
+      })();
+
+      // Picture popup: project pictures open here. Zoom with the buttons, wheel, pinch or double click.
+      (() => {
+        const dlg = document.getElementById("img-dialog"),
+          stage = document.getElementById("img-stage"),
+          img = document.getElementById("img-view"),
+          label = document.getElementById("img-reset");
+        let zoom = 1, fit = 0, opener = null;
+        // x and y are the screen point that should stay still while zooming
+        function setZoom(z, x, y) {
+          if (!fit) return;
+          const box = stage.getBoundingClientRect();
+          x ??= box.left + box.width / 2;
+          y ??= box.top + box.height / 2;
+          const before = img.getBoundingClientRect(),
+            px = (x - before.left) / before.width,
+            py = (y - before.top) / before.height;
+          zoom = Math.min(6, Math.max(1, z));
+          img.style.width = fit * zoom + "px";
+          const after = img.getBoundingClientRect();
+          stage.scrollLeft += after.left + px * after.width - x;
+          stage.scrollTop += after.top + py * after.height - y;
+          label.textContent = Math.round(zoom * 100) + "%";
+        }
+        // 100% means the whole picture fits inside the popup
+        function refit() {
+          if (!dlg.open || !img.naturalWidth) return;
+          fit = Math.min(
+            stage.clientWidth / img.naturalWidth,
+            stage.clientHeight / img.naturalHeight,
+          ) * img.naturalWidth;
+          setZoom(1);
+        }
+        img.addEventListener("load", refit);
+        addEventListener("resize", refit);
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest(".shots a");
+          if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          opener = a;
+          fit = 0;
+          img.style.width = "0";
+          document.getElementById("img-title").textContent =
+            a.closest(".card").querySelector("h3").textContent.trim();
+          img.alt = a.querySelector("img").alt;
+          dlg.showModal();
+          img.src = a.getAttribute("href");
+          if (img.complete) refit();
+        });
+        document.getElementById("img-in").onclick = () => setZoom(zoom * 1.4);
+        document.getElementById("img-out").onclick = () => setZoom(zoom / 1.4);
+        label.onclick = () => setZoom(1);
+        img.addEventListener("dblclick", (e) => setZoom(zoom > 1 ? 1 : 2.5, e.clientX, e.clientY));
+        stage.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            setZoom(zoom * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
+          },
+          { passive: false },
+        );
+        // Drag with a mouse to move around (touch screens scroll on their own)
+        let drag = null;
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          drag = { x: e.clientX, y: e.clientY };
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (!drag) return;
+          stage.scrollLeft -= e.clientX - drag.x;
+          stage.scrollTop -= e.clientY - drag.y;
+          drag = { x: e.clientX, y: e.clientY };
+        });
+        stage.addEventListener("lostpointercapture", () => (drag = null));
+        // Two finger pinch on touch screens
+        let pinch = 0;
+        const gap = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+        stage.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches.length !== 2) return;
+            e.preventDefault();
+            const t = e.touches,
+              d = gap(t);
+            if (pinch)
+              setZoom(
+                (zoom * d) / pinch,
+                (t[0].clientX + t[1].clientX) / 2,
+                (t[0].clientY + t[1].clientY) / 2,
+              );
+            pinch = d;
+          },
+          { passive: false },
+        );
+        stage.addEventListener("touchend", () => (pinch = 0));
+        document.getElementById("img-close").onclick = () => dlg.close();
+        // Click on the dark area outside the popup closes it
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+        dlg.addEventListener("close", () => opener && opener.focus({ preventScroll: true }));
       })();
 
       // PDF popup: any <a data-pdf="path/to/file.pdf" data-title="Name"> opens in the dialog
