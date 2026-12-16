@@ -588,6 +588,77 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+
+      /* ===== PDF viewer popup ===== */
+      .gh i.pdf {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l6 6v14H6z M14 2v6h6' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 14h6M9 18h6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l6 6v14H6z M14 2v6h6' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 14h6M9 18h6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+      .card .gh + .gh {
+        margin-left: 8px;
+      }
+      #pdf-dialog {
+        width: min(1000px, 94vw);
+        height: min(88vh, 900px);
+        max-width: none;
+        max-height: none;
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      #pdf-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      #pdf-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+      }
+      #pdf-dialog .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      #pdf-dialog .bar strong {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #pdf-dialog .bar a,
+      #pdf-dialog .bar button {
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      #pdf-dialog .bar a:hover,
+      #pdf-dialog .bar button:hover,
+      #pdf-dialog .bar a:focus-visible,
+      #pdf-dialog .bar button:focus-visible {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #pdf-dialog iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #e0e0e0;
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
@@ -733,6 +804,10 @@
       <!-- ===== PROJECTS ===== -->
       <section id="projects">
         <h2>Projects</h2>
+        <!-- TEMPLATE: add a PDF button to any card. Put the file in a /docs folder.
+          <a class="gh" href="docs/your-file.pdf" data-pdf="docs/your-file.pdf"
+             data-title="Your document title"><i class="pdf" aria-hidden="true"></i>View PDF</a>
+        -->
         <div class="card">
           <h3>Face detection</h3>
           <p>Built with the LBPH model for a Digital Signal Processing course.</p>
@@ -770,6 +845,13 @@
             target="_blank"
             rel="noopener"
             ><i aria-hidden="true"></i>View on GitHub</a
+          >
+          <a
+            class="gh"
+            href="docs/EEE-4753_Project_Report.pdf"
+            data-pdf="docs/EEE-4753_Project_Report.pdf"
+            data-title="EEE-4753 Project Report"
+            ><i class="pdf" aria-hidden="true"></i>View PDF</a
           >
         </div>
         <div class="card">
@@ -933,6 +1015,16 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
     </button>
     <!-- ===== SCRIPT ===== -->
+    <!-- PDF viewer popup (used by any link with data-pdf) -->
+    <dialog id="pdf-dialog" aria-labelledby="pdf-title">
+      <div class="bar">
+        <strong id="pdf-title">Document</strong>
+        <a id="pdf-newtab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <button type="button" id="pdf-close">Close</button>
+      </div>
+      <iframe id="pdf-frame" title="PDF viewer"></iframe>
+    </dialog>
+
     <script>
       // Theme change animation, light/dark slider and colour dots
       const root = document.documentElement;
@@ -1195,6 +1287,41 @@
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           }),
         );
+      })();
+
+      // PDF popup: any <a data-pdf="path/to/file.pdf" data-title="Name"> opens in the dialog
+      (() => {
+        const dlg = document.getElementById("pdf-dialog"),
+          frame = document.getElementById("pdf-frame"),
+          title = document.getElementById("pdf-title"),
+          newTab = document.getElementById("pdf-newtab");
+        let opener = null;
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest("a[data-pdf]");
+          if (!a) return;
+          // Browsers that cannot show PDFs inside a page (most phones) get a new tab instead
+          if (navigator.pdfViewerEnabled === false) {
+            a.target = "_blank";
+            return;
+          }
+          e.preventDefault();
+          opener = a;
+          const url = a.dataset.pdf;
+          title.textContent = a.dataset.title || a.closest(".card")?.querySelector("h3")?.textContent.trim() || "Document";
+          newTab.href = url;
+          frame.src = url + "#view=FitH";
+          dlg.showModal();
+        });
+        const close = () => dlg.close();
+        document.getElementById("pdf-close").onclick = close;
+        // Click on the dark area outside the popup closes it
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) close();
+        });
+        dlg.addEventListener("close", () => {
+          frame.src = "about:blank";
+          opener && opener.focus();
+        });
       })();
     </script>
   </body>
