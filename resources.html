@@ -631,7 +631,10 @@
       // Use the saved theme before the page is drawn
       try {
         const el = document.documentElement;
-        if (localStorage.getItem("mode") === "light") el.classList.add("light");
+        // No saved choice yet: follow the device theme
+        const m = localStorage.getItem("mode");
+        if (m === "light" || (!m && matchMedia("(prefers-color-scheme: light)").matches))
+          el.classList.add("light");
         const c = localStorage.getItem("colour");
         if (c) {
           el.style.setProperty("--c", c);
@@ -781,6 +784,17 @@
           .forEach((s) => s.setAttribute("aria-pressed", s.dataset.c === c));
       }
       sync();
+      // While no theme has been picked, follow the device if it changes
+      matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("mode");
+        } catch (err) {}
+        if (!saved) {
+          root.classList.toggle("light", e.matches);
+          sync();
+        }
+      });
       // Update the page when you come back with the browser's Back button
       addEventListener("pageshow", (e) => {
         if (e.persisted) location.reload();
