@@ -610,20 +610,12 @@
 
       /* ----- Project pictures ----- */
       .shots {
-        display: flex;
-        gap: 8px;
         margin: 10px 0 6px;
-      }
-      .shots a {
-        flex: 1;
-        min-width: 0;
       }
       .shots img {
         display: block;
         width: 100%;
-        height: 150px;
-        object-fit: contain;
-        background: #fff;
+        height: auto;
         border: 1px solid var(--line);
         border-radius: 10px;
       }
@@ -912,8 +904,7 @@
             LTspice and laid out in Microwind.
           </p>
           <div class="shots">
-            <a href="img/comparator-schematic.jpg" target="_blank" rel="noopener"><img src="img/comparator-schematic.jpg" alt="LTspice schematic of the A equals B circuit" loading="lazy" /></a>
-            <a href="img/comparator-layout.jpg" target="_blank" rel="noopener"><img src="img/comparator-layout.jpg" alt="Microwind layout of the A greater than B circuit" loading="lazy" /></a>
+            <a href="img/comparator-layout.jpg" target="_blank" rel="noopener"><img src="img/comparator-layout.jpg" alt="Microwind layout of the A equals B circuit" loading="lazy" /></a>
           </div>
           <div class="tags"><span>LTspice</span><span>Microwind</span><span>VLSI</span></div>
           <a
@@ -972,7 +963,6 @@
             humidity, switches a heater bulb and fan with a relay, and shows live readings on an LCD.
           </p>
           <div class="shots">
-            <a href="img/incubator-build.jpg" target="_blank" rel="noopener"><img src="img/incubator-build.jpg" alt="Built incubator with its control circuit" loading="lazy" /></a>
             <a href="img/incubator-circuit.jpg" target="_blank" rel="noopener"><img src="img/incubator-circuit.jpg" alt="Proteus circuit diagram of the incubator" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Arduino</span><span>DHT11</span><span>Relay</span></div>
@@ -992,7 +982,6 @@
             on breadboards.
           </p>
           <div class="shots">
-            <a href="img/step-monitor-build.jpg" target="_blank" rel="noopener"><img src="img/step-monitor-build.jpg" alt="Breadboard build showing a step number" loading="lazy" /></a>
             <a href="img/step-monitor-circuit.jpg" target="_blank" rel="noopener"><img src="img/step-monitor-circuit.jpg" alt="Proteus simulation circuit" loading="lazy" /></a>
           </div>
           <div class="tags"><span>Proteus</span><span>Digital Logic</span><span>555 Timer</span></div>
