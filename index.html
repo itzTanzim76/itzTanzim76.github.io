@@ -852,6 +852,13 @@
           <div class="row">
             <button
               class="sw"
+              style="--s: #f0a860; --s2: #e86a92"
+              data-c=""
+              aria-label="Default colour"
+              aria-pressed="false"
+            ></button
+            ><button
+              class="sw"
               style="--s: #5c81fe; --s2: #a04ee8"
               data-c="#5C81FE"
               aria-label="Colour #5C81FE"
@@ -1381,10 +1388,20 @@
         (b) =>
           (b.onclick = (e) =>
             animate(e, () => {
-              root.style.setProperty("--c", b.dataset.c);
-              root.style.setProperty("--c2", b.style.getPropertyValue("--s2"));
-              root.classList.add("tint");
-              save("colour", b.dataset.c);
+              if (b.dataset.c) {
+                root.style.setProperty("--c", b.dataset.c);
+                root.style.setProperty("--c2", b.style.getPropertyValue("--s2"));
+                root.classList.add("tint");
+                save("colour", b.dataset.c);
+              } else {
+                // Default theme: clear any colour choice
+                root.style.removeProperty("--c");
+                root.style.removeProperty("--c2");
+                root.classList.remove("tint");
+                try {
+                  localStorage.removeItem("colour");
+                } catch (err) {}
+              }
               document
                 .querySelectorAll(".sw")
                 .forEach((s) => s.setAttribute("aria-pressed", s === b));
