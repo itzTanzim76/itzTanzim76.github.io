@@ -10,6 +10,26 @@
       name="description"
       content="Tanzim Ahmed Taukir, EEE student at IIUC. Research, projects, experience and leadership."
     />
+    <link rel="canonical" href="https://itztanzim76.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tanzim Ahmed Taukir" />
+    <meta property="og:title" content="Tanzim Ahmed Taukir | Electrical and Electronic Engineering" />
+    <meta
+      property="og:description"
+      content="EEE student at IIUC. Solar cell materials research, embedded systems and circuit design."
+    />
+    <meta property="og:url" content="https://itztanzim76.github.io/" />
+    <meta property="og:image" content="https://itztanzim76.github.io/img/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tanzim Ahmed Taukir, Electrical and Electronic Engineering student" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tanzim Ahmed Taukir | Electrical and Electronic Engineering" />
+    <meta
+      name="twitter:description"
+      content="EEE student at IIUC. Solar cell materials research, embedded systems and circuit design."
+    />
+    <meta name="twitter:image" content="https://itztanzim76.github.io/img/og-preview.jpg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
       rel="stylesheet"
@@ -249,6 +269,10 @@
       .gh i.in {
         -webkit-mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg);
         mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg);
+      }
+      .gh i.rg {
+        -webkit-mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/researchgate.svg);
+        mask-image: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/researchgate.svg);
       }
       .wrap {
         max-width: 1280px;
@@ -841,7 +865,7 @@
         <a href="#education">Education</a><a href="#research">Research</a
         ><a href="#projects">Projects</a><a href="#experience">Experience</a
         ><a href="#leadership">Leadership</a><a href="#certifications">Awards and training</a
-        ><a href="#tools">Research Tools</a><a href="#skills">Skills</a
+        ><a href="#tools">Research Tools</a><a href="#skills">Skills</a><a href="#contact">Contact</a
         ><a class="res-link" href="resources.html">Resources</a>
         <small class="credit">&copy; Tanzim Ahmed</small>
       </div>
@@ -922,6 +946,13 @@
           style="margin: 0 8px 8px 0; vertical-align: top"
           href="https://github.com/itzTanzim76"
           ><i aria-hidden="true"></i>GitHub</a
+        ><a
+          class="gh"
+          style="margin: 0 8px 8px 0; vertical-align: top"
+          href="https://www.researchgate.net/profile/Tanzim-Ahmed-12"
+          target="_blank"
+          rel="noopener"
+          ><i class="rg" aria-hidden="true"></i>ResearchGate</a
         ><a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a>
       </div>
     </header>
@@ -971,7 +1002,8 @@
           <h3>2-bit Magnitude Comparator</h3>
           <p>
             Team project for a VLSI course: transistor level static CMOS design, simulated in
-            LTspice and laid out in Microwind.
+            LTspice and laid out in Microwind. All three outputs matched the full 16 row truth
+            table in both tools.
           </p>
           <div class="shots">
             <a href="img/comparator-a-equals-b.jpg"><img src="img/comparator-a-equals-b.jpg" alt="Microwind layout of the A equals B circuit" loading="lazy" /></a>
@@ -994,7 +1026,13 @@
         </div>
         <div class="card">
           <h3>Offline face recognition using LBPH</h3>
-          <p>Built with the LBPH model for a Digital Signal Processing course.</p>
+          <p>
+            Offline face verification for a Digital Signal Processing course. Haar Cascade finds the
+            face, histogram equalization and a Laplacian variance brightness check prepare it, and
+            LBPH matches it to trained users. It ran in real time on a CPU without noticeable lag,
+            with confidence above 70% for trained users and access granted above a 50% threshold.
+            Accuracy drops in low light.
+          </p>
           <div class="shots">
             <a href="img/face-recognition.jpg"><img src="img/face-recognition.jpg" alt="Face recognition window granting access to a verified user with confidence 77.4 percent" loading="lazy" /></a>
           </div>
@@ -1034,6 +1072,7 @@
           <p>
             Course project for Microprocessor and Interfacing Sessional. It reads temperature and
             humidity, switches a heater bulb and fan with a relay, and shows live readings on an LCD.
+            The heater turns on below 36 °C and off at 38 °C. Tested in Proteus and on hardware.
           </p>
           <div class="shots">
             <a href="img/incubator-circuit.jpg"><img src="img/incubator-circuit.jpg" alt="Proteus circuit diagram of the incubator" loading="lazy" /></a>
@@ -1293,6 +1332,40 @@
           <div class="tags">
             <span>Bangla</span><span>English</span><span>Hindi (Conversational)</span>
           </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="card">
+          <p>
+            Email is the best way to reach me about research, projects or opportunities. I also
+            share work on LinkedIn, GitHub and ResearchGate.
+          </p>
+          <a class="btn" href="mailto:tanzimahmedtaukir@gmail.com">Email</a
+          ><a
+            class="gh"
+            style="margin: 0 8px 8px 0; vertical-align: top"
+            href="https://linkedin.com/in/tanzimahmed10"
+            target="_blank"
+            rel="noopener"
+            ><i class="in" aria-hidden="true"></i>LinkedIn</a
+          ><a
+            class="gh"
+            style="margin: 0 8px 8px 0; vertical-align: top"
+            href="https://github.com/itzTanzim76"
+            target="_blank"
+            rel="noopener"
+            ><i aria-hidden="true"></i>GitHub</a
+          ><a
+            class="gh"
+            style="margin: 0 8px 8px 0; vertical-align: top"
+            href="https://www.researchgate.net/profile/Tanzim-Ahmed-12"
+            target="_blank"
+            rel="noopener"
+            ><i class="rg" aria-hidden="true"></i>ResearchGate</a
+          >
         </div>
       </section>
     </main>
