@@ -635,11 +635,16 @@
         const m = localStorage.getItem("mode");
         if (m === "light" || (!m && matchMedia("(prefers-color-scheme: light)").matches))
           el.classList.add("light");
-        const c = localStorage.getItem("colour");
+        let c = localStorage.getItem("colour");
+        // The red theme was removed: drop it so the default theme shows
+        if (c === "#A8323E") {
+          localStorage.removeItem("colour");
+          c = null;
+        }
         if (c) {
           el.style.setProperty("--c", c);
           // Second gradient colour for each theme colour
-          el.style.setProperty("--c2", ({ "#A8323E": "#6a2c91", "#5C81FE": "#a04ee8", "#277148": "#1b6f8f", "#646464": "#3d5175" })[c] || c);
+          el.style.setProperty("--c2", ({ "#5C81FE": "#a04ee8", "#277148": "#1b6f8f", "#646464": "#3d5175" })[c] || c);
           el.classList.add("tint");
         }
       } catch (e) {}
@@ -666,13 +671,6 @@
           <span>Colours</span>
           <div class="row">
             <button
-              class="sw"
-              style="--s: #a8323e; --s2: #6a2c91"
-              data-c="#A8323E"
-              aria-label="Colour #A8323E"
-              aria-pressed="false"
-            ></button
-            ><button
               class="sw"
               style="--s: #5c81fe; --s2: #a04ee8"
               data-c="#5C81FE"
