@@ -839,6 +839,22 @@
       #contact .card {
         text-align: center;
       }
+      /* Card shrinks to fit the two buttons and stays centred */
+      #contact .card {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 14px 18px;
+        background-image: none;
+      }
+      #contact .card .gh {
+        margin: 0;
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
@@ -1351,14 +1367,10 @@
       <section id="contact">
         <h2>Contact</h2>
         <div class="card">
-          <a
-            class="gh"
-            style="margin: 0 8px 8px 0; vertical-align: top"
-            href="mailto:tanzimahmedtaukir@gmail.com"
+          <a class="gh" href="mailto:tanzimahmedtaukir@gmail.com"
             ><i class="mail" aria-hidden="true"></i>Email</a
           ><a
             class="gh"
-            style="margin: 0 8px 8px 0; vertical-align: top"
             href="https://linkedin.com/in/tanzimahmed10"
             target="_blank"
             rel="noopener"
