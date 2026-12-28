@@ -48,7 +48,7 @@
         --bg: #0d1320;
         --card: #151e30;
         --ink: #eef1f7;
-        --soft: #a7b1c6;
+        --soft: #c3cbdb;
         --line: #2a3650;
         --accent: #f0a860;
       }
@@ -57,7 +57,7 @@
         --bg: #f7f8fb;
         --card: #fff;
         --ink: #14213d;
-        --soft: #4f5b75;
+        --soft: #39435c;
         --line: #d8deea;
         --accent: #a4501f;
       }
@@ -72,7 +72,7 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          17px/1.65 Outfit,
+          17px/1.75 Outfit,
           system-ui,
           sans-serif;
       }
@@ -193,13 +193,13 @@
         border-radius: 8px;
         padding: 1px 10px;
         margin: 4px 6px 0 0;
-        font-size: 0.85rem;
+        font-size: 0.93rem;
         color: var(--soft);
       }
       .when {
         color: var(--accent);
         margin: 0 0 4px;
-        font-size: 0.95rem;
+        font-size: 1rem;
       }
       .time {
         border-left: 2px solid var(--line);
@@ -283,8 +283,11 @@
         padding: 0 5vw;
       }
       header p {
-        max-width: 60ch;
         font-size: 1.15rem;
+      }
+      /* ----- Readability: about 70 characters per line ----- */
+      :is(header, main) :is(p, li) {
+        max-width: 52ch;
       }
       #projects {
         display: grid;
@@ -515,7 +518,7 @@
         margin-top: auto;
         padding: 16px 12px 0;
         color: var(--soft);
-        font-size: 0.85rem;
+        font-size: 0.93rem;
       }
       /* ----- Particle effect ----- */
       #fx {
@@ -548,7 +551,7 @@
         position: fixed;
         inset: 0;
         z-index: -2;
-        background: linear-gradient(155deg, var(--bg) 25%, var(--glow));
+        background: linear-gradient(155deg, var(--bg) 25%, color-mix(in srgb, var(--glow) 60%, var(--bg)));
       }
       nav {
         background: linear-gradient(90deg, var(--bg), var(--card));
@@ -557,13 +560,13 @@
         background-image: linear-gradient(
           140deg,
           transparent 40%,
-          color-mix(in srgb, var(--accent2) 12%, transparent)
+          color-mix(in srgb, var(--accent2) 7%, transparent)
         );
       }
       h1 {
         width: fit-content;
         max-width: 100%;
-        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent2) 55%, var(--accent)));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -732,7 +735,7 @@
       :is(#pdf-dialog, #img-dialog) .bar a,
       :is(#pdf-dialog, #img-dialog) .bar button {
         font: inherit;
-        font-size: 0.9rem;
+        font-size: 0.96rem;
         padding: 6px 14px;
         border: 1px solid var(--line);
         border-radius: 999px;
@@ -823,7 +826,7 @@
       .tool p {
         margin: 0;
         color: var(--soft);
-        font-size: 0.9rem;
+        font-size: 0.96rem;
       }
       .tool i {
         flex: none;
