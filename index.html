@@ -853,8 +853,9 @@
       #contact .card .gh {
         margin: 0;
       }
-      /* ----- Intro: full width and justified ----- */
-      header .wrap > p {
+      /* ----- Text: full width and justified ----- */
+      header .wrap > p,
+      main :is(p, li) {
         max-width: none;
         text-align: justify;
         hyphens: auto;
@@ -864,6 +865,14 @@
           font-size: 1rem;
           text-wrap: pretty;
         }
+      }
+      #contact p {
+        text-align: center;
+      }
+      /* Dates and names look gappy when justified */
+      main p.when,
+      main p.authors {
+        text-align: left;
       }
     </style>
     <script>
@@ -1021,7 +1030,7 @@
             Rule-Based, Greedy Priority and Rolling-Horizon Greedy Algorithms
           </h3>
           <p class="when">Presented at 5th IEEE PEEIACON, AUST, Dhaka, August 2026</p>
-          <p>
+          <p class="authors">
             Mohammad Nafiz Hossain, <strong>Tanzim Ahmed Taukir</strong>, Mohammad Sultan Shah
             Saimon, Md Mishfer Alam, Md. Sayem-ur-Rahman, Abdullah Al Muntasir
           </p>
