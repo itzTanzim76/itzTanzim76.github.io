@@ -858,8 +858,8 @@
       // Use the saved theme before the page is drawn
       try {
         const el = document.documentElement;
-        // No saved choice yet: follow the device theme
-        const m = localStorage.getItem("mode");
+        // No choice in this tab: follow the device theme
+        const m = sessionStorage.getItem("mode");
         if (m === "light" || (!m && matchMedia("(prefers-color-scheme: light)").matches))
           el.classList.add("light");
         let c = localStorage.getItem("colour");
@@ -1448,16 +1448,13 @@
           .forEach((s) => s.setAttribute("aria-pressed", s.dataset.c === c));
       }
       sync();
-      // While no theme has been picked, follow the device if it changes
+      // Follow the device whenever its theme changes, even after using the switch
       matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-        let saved = null;
         try {
-          saved = localStorage.getItem("mode");
+          sessionStorage.removeItem("mode");
         } catch (err) {}
-        if (!saved) {
-          root.classList.toggle("light", e.matches);
-          sync();
-        }
+        root.classList.toggle("light", e.matches);
+        sync();
       });
       // Update the page when you come back with the browser's Back button
       addEventListener("pageshow", (e) => {
@@ -1465,7 +1462,11 @@
       });
       mode.onclick = (e) =>
         animate(e, () => {
-          save("mode", root.classList.toggle("light") ? "light" : "dark");
+          const m = root.classList.toggle("light") ? "light" : "dark";
+          // The switch only lasts for this tab
+          try {
+            sessionStorage.setItem("mode", m);
+          } catch (err) {}
           sync();
         });
       document.querySelectorAll(".sw").forEach(
