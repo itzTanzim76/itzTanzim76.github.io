@@ -853,6 +853,18 @@
       #contact .card .gh {
         margin: 0;
       }
+      /* ----- Intro: full width and justified ----- */
+      header .wrap > p {
+        max-width: none;
+        text-align: justify;
+        hyphens: auto;
+      }
+      @media (max-width: 560px) {
+        header .wrap > p {
+          font-size: 1rem;
+          text-wrap: pretty;
+        }
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
