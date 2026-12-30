@@ -634,6 +634,13 @@
         --line: #cfcdd4; --accent: #b51f24; --accent2: #c92a2e; --glow: #e4e3e6;
       }
       :root[style*="#646464"] .card { background-image: none; }
+      /* ----- Blue and green dark themes: all text white ----- */
+      :root.tint:is([style*="#5C81FE"], [style*="#277148"]):not(.light) { --ink: #fff; --soft: #fff; }
+      :root.tint:is([style*="#5C81FE"], [style*="#277148"]):not(.light) :is(a, a:hover, a:focus-visible, a.res span, .btn:hover, .btn:focus-visible, .when, #links .res-link) { color: #fff; }
+      :root.tint:is([style*="#5C81FE"], [style*="#277148"]):not(.light) h1 { background: none; color: #fff; }
+      /* ----- Blue and green themes: red Resources text ----- */
+      :root.tint:is([style*="#5C81FE"], [style*="#277148"]):not(.light) #links .res-link { color: #ff6b6b; }
+      :root.tint:is([style*="#5C81FE"], [style*="#277148"]).light #links .res-link { color: #b51f24; }
     </style>
     <script>
       // Use the saved theme before the page is drawn
