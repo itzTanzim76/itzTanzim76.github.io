@@ -894,7 +894,18 @@
         --line: #cfcdd4; --accent: #b51f24; --accent2: #c92a2e; --glow: #e4e3e6;
       }
       :root[style*="#646464"] .card { background-image: none; }
-      :root[style*="#646464"] #projects .btns .gh[data-pdf] { background: #c92a2e; border-color: #c92a2e; color: #fff; }
+      #projects .btns .gh[data-pdf] { background: #c92a2e; border-color: #c92a2e; color: #fff; }
+      /* ----- Wider screens: 2 then 3 projects per row ----- */
+      @media (min-width: 600px) {
+        #projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #projects .foot { flex: 1; flex-direction: column; align-items: stretch; }
+        #projects .foot p { flex: none; }
+        #projects .btns { width: auto; flex-direction: row; flex-wrap: wrap; margin-top: auto; }
+        #projects .card .btns .gh { flex: 1 1 130px; }
+      }
+      @media (min-width: 900px) {
+        #projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
     </style>
     <script>
       // Use the saved theme before the page is drawn
